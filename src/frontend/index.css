@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Font Faces ─────────────────────────────────────────── */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Design Tokens ──────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Navy Blue — primary brand color */
+    --background: 0.97 0.005 240;
+    --foreground: 0.18 0.04 255;
+
+    /* Card */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.04 255;
+
+    /* Popover */
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.04 255;
+
+    /* Primary — deep navy */
+    --primary: 0.22 0.065 258;
+    --primary-foreground: 0.98 0 0;
+
+    /* Secondary — subtle navy tint */
+    --secondary: 0.93 0.015 240;
+    --secondary-foreground: 0.22 0.065 258;
+
+    /* Muted */
+    --muted: 0.94 0.01 240;
+    --muted-foreground: 0.52 0.03 250;
+
+    /* Accent — gold/amber */
+    --accent: 0.78 0.17 72;
+    --accent-foreground: 0.15 0.04 258;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border / Input / Ring */
+    --border: 0.87 0.02 250;
+    --input: 0.87 0.02 250;
+    --ring: 0.78 0.17 72;
+
+    /* Charts */
+    --chart-1: 0.78 0.17 72;
+    --chart-2: 0.22 0.065 258;
+    --chart-3: 0.6 0.12 184;
+    --chart-4: 0.65 0.15 45;
+    --chart-5: 0.45 0.09 265;
+
+    /* Sidebar */
+    --sidebar: 0.22 0.065 258;
+    --sidebar-foreground: 0.98 0 0;
+    --sidebar-primary: 0.78 0.17 72;
+    --sidebar-primary-foreground: 0.15 0.04 258;
+    --sidebar-accent: 0.28 0.075 258;
+    --sidebar-accent-foreground: 0.98 0 0;
+    --sidebar-border: 0.30 0.06 258;
+    --sidebar-ring: 0.78 0.17 72;
+
+    /* Custom brand tokens */
+    --navy-deep: 0.18 0.07 258;
+    --navy-mid: 0.22 0.065 258;
+    --navy-light: 0.32 0.065 255;
+    --gold: 0.78 0.17 72;
+    --gold-light: 0.85 0.14 75;
+    --gold-muted: 0.70 0.13 72;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", "Cabinet Grotesk", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Playfair Display", "Cabinet Grotesk", Georgia, serif;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ─── Custom Utilities ───────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+  .font-body {
+    font-family: "Plus Jakarta Sans", "Cabinet Grotesk", system-ui, sans-serif;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(
+      135deg,
+      oklch(0.78 0.17 72) 0%,
+      oklch(0.88 0.19 82) 50%,
+      oklch(0.72 0.15 65) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-navy-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.15 0.07 262) 0%,
+      oklch(0.22 0.065 258) 50%,
+      oklch(0.18 0.06 255) 100%
+    );
+  }
+
+  .bg-gold-shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(0.78 0.17 72) 0%,
+      oklch(0.88 0.19 82) 50%,
+      oklch(0.78 0.17 72) 100%
+    );
+  }
+
+  .shadow-navy {
+    box-shadow: 0 4px 24px -4px oklch(0.18 0.07 258 / 0.25);
+  }
+
+  .shadow-gold {
+    box-shadow: 0 4px 24px -4px oklch(0.78 0.17 72 / 0.35);
+  }
+
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px -8px oklch(0.18 0.07 258 / 0.18);
+  }
+
+  .nav-blur {
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+  }
+}
